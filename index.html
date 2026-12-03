@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>PuzzleBox</title>
+  <!-- connects the css file to the website -->
+   <!-- Bootstrap Icons library -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+   <link rel="stylesheet" href="style.css">
+  <!-- PLEASE NO CHANGES BELOW THIS LINE (UNTIL I SAY SO) -->
+  <script language="javascript" type="text/javascript" src="libraries/p5.min.js"></script>
+  <script language="javascript" type="text/javascript" src="sketch_261119b.js"></script>
+  <!-- OK, YOU CAN MAKE CHANGES BELOW THIS LINE AGAIN -->
+
+  <style>
+    body {
+      padding: 0;
+      margin: 0;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Bubble animation from CodePen -->
+<section class="sticky">
+  <div class="bubbles">
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+  </div>
+</section>
+  <header>
+    <!-- website logo and title -->
+     <div id="logo">
+      <span id="version-1-logo">
+         <i class="bi bi-grid-3x3-gap-fill"></i>
+      </span>
+
+      <span id="version-2-logo">
+         <i class="bi bi-puzzle-fill"></i>
+      </span>
+       <h1>
+  <span id="full-logo-name">PuzzleBox</span>
+  <span id="short-logo-name">PB</span>
+</h1>
+<span id="version-4-logo">
+  Puzzle <span class="box-green">BOX</span>
+</span>
+</div>
+
+<span id="version-label">V2.0</span>
+      <!-- i-html тег для иконки, class- позволяет применить готовые css styles, bi-основной класс бутстрап -->
+     
+    <hr>
+    <nav>
+    <button id="how-to-play-button">How to Play</button>
+    <button id="whats-new-button" class="version-2-only">
+      What's New
+    </button>
+    <button id="settings-button" class="version-2-only">
+    <i class="bi bi-gear-fill"></i>
+  </button>
+    </nav>
+  </header>
+
+<!-- Main game area -->
+<main>
+
+  <div id="game-layout">
+
+    <!-- Clickable left advertisement for Version 4 -->
+    <div id="v4-left-ad">
+
+      <!-- Decorative close button -->
+      <button id="girl-ad-close" type="button">×</button>
+
+      <!-- Open the advertisement page in a new tab -->
+      <a href="ad.html" target="_blank">
+        <img src="Girl.png" alt="Advertisement">
+      </a>
+
+    </div>
+
+    <!-- Main puzzle card -->
+    <section id="game-box">
+
+      <h2>Make the picture whole</h2>
+
+      <!-- Space for the p5.js puzzle -->
+      <div id="puzzle-container"></div>
+
+      <!-- Game information and restart button -->
+      <div id="game-bottom">
+        <p>Valid Moves: <span id="move-count">0</span></p>
+        <button id="restart-button">Restart Puzzle</button>
+      </div>
+
+    </section>
+
+    <!-- Right column: reference picture and advertisements -->
+    <div id="v4-right-column">
+
+      <!-- Original puzzle picture -->
+      <section id="reference-box">
+        <h2>Original Picture</h2>
+        <img src="picture2.png" alt="Original puzzle picture">
+
+        <p class="reference-description">
+          Use this image as a guide.
+        </p>
+
+        <p class="reference-hint">
+          Hide it anytime in Settings.
+        </p>
+      </section>
+
+      <!-- First right advertisement: Shampoo1 and Off -->
+      <div id="v4-right-ads">
+        <button id="right-ad-close" type="button">×</button>
+        <img src="Shampoo1.png" alt="Shampoo advertisement">
+      </div>
+
+      <!-- Second right advertisement: Energy and Shampoo2 -->
+      <div id="v4-second-ad">
+        <button id="second-ad-close" type="button">×</button>
+        <img src="Energy.png" alt="Energy advertisement">
+      </div>
+
+    </div> <!-- End of right column -->
+
+    <!-- Bottom advertisement: Sheep and Food -->
+    <div id="v4-bottom-ad">
+      <button id="bottom-ad-close" type="button">×</button>
+      <img src="Sheep.png" alt="Advertisement">
+    </div>
+
+  </div> <!-- End of game-layout -->
+
+</main>
+
+<!-- Footer for Version 2 -->
+<!-- Version number for Version 4 -->
+<span id="v4-version-label">V4.0</span>
+<footer id="version-2-footer">
+  <p>© 2026 PuzzleBox</p>
+</footer>
+<!-- how to play window -->
+<div id="how-to-play-popup" class="modal">
+  <div class="modal-content how-to-play-window">
+
+    <div class="update-header">
+      <span>PUZZLEBOX / INSTRUCTIONS</span>
+    </div>
+
+    <div class="how-to-play-body">
+      <h2>How to Play</h2>
+
+      
+<p id="how-to-play-instructions">
+  Click a tile next to the empty space to move it.
+  Arrange the tiles to complete the picture.
+</p>
+
+
+      <p>Try to solve the puzzle in as few moves as possible!</p>
+
+      <button id="got-it-button">GOT IT!</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- update required popup -->
+ <div id="update-popup" class="modal">
+  <div class="modal-content update-window">
+
+    <div class="update-header">
+      <span>PUZZLEBOX / SYSTEM UPDATE</span>
+    </div>
+
+    <div class="update-body">
+      <h2>Update Required</h2>
+      <!-- message for the next update -->
+       <p id="update-message"></p>
+
+      <button id="confirm-update-button">INSTALL UPDATE</button>
+      <p>Updates are mandatory to continue playing.</p>
+    </div>
+
+  </div>
+  </div>
+ <!-- updating screen-->
+  <div id="updating-screen" class="modal">
+    <div class="modal-content update-window">
+     <div class="update-header">
+      <span>PUZZLEBOX / SYSTEM UPDATE</span>
+    </div>
+
+    <div class="update-body installing-body">
+      <h2 id="installing-title">INSTALLING VERSION 2.0</h2>
+
+      <div class="loader"></div>
+      <p id="install-percent"></p>
+
+     <p id="install-description">
+  We made everything colorful because we think fun should be loud.
+</p>
+    </div>
+
+  </div>
+</div>
+
+<!-- Settings window for Version 2 -->
+<div id="settings-popup" class="modal">
+  <div class="modal-content settings-window">
+
+ <!-- Settings header -->
+<div class="settings-header">
+  <span>SETTINGS</span>
+  <button id="settings-close-button" aria-label="Close Settings">
+    <i class="bi bi-x-lg"></i>
+  </button>
+</div>
+
+<!-- Reference picture preference -->
+<div class="settings-body">
+  <div class="reference-setting">
+    <div>
+      <h3>Reference Picture</h3>
+      <p>Show or hide the original image</p>
+    </div>
+
+    <button id="reference-toggle-button">ON</button>
+  </div>
+
+  <!-- Control settings for Version 4 -->
+<div id="v4-control-setting" class="reference-setting">
+  <div>
+    <h3>Puzzle Controls</h3>
+    <p>Choose how to move the tiles</p>
+  </div>
+  <button id="v4-control-toggle" type="button">MOUSE</button>
+</div>
+
+<!-- Sound Effects setting for Version 3 -->
+ <!-- Background music setting for Version 4 -->
+<div id="v4-music-setting" class="reference-setting">
+  <div>
+    <h3>Background Music</h3>
+    <p>Play music while solving puzzles</p>
+  </div>
+
+  <button id="v4-music-toggle" type="button">OFF</button>
+</div>
+<div id="sound-setting" class="reference-setting">
+  <div>
+    <h3>Sound Effects</h3>
+    <p>Turn puzzle sounds on or off</p>
+  </div>
+  <button id="sound-toggle-button">ON</button>
+</div>
+
+</div>
+
+  </div>
+</div>
+<!-- whats new window for version 2 -->
+ <div id="whats-new-popup" class="modal">
+  <div class="modal-content whats-new-window">
+
+  <div class="whats-new-header">
+    <span>PUZZLEBOX / VERSION HISTORY</span>
+  </div>
+  <div class="whats-new-body">
+<h2>What's New?</h2>
+
+<div class="version-info">
+  <h3 id="whats-new-version">VERSION 2.0 - COLOR UPDATE</h3>
+  <div id="whats-new-description">
+    <p>A brighter interface, new colors, and a reference picture to help you solve the puzzle.</p>
+  </div>
+</div>
+<button id="whats-new-got-it-button">GOT IT!</button>
+</div>
+</div>
+</div>
+
+<!-- Registration offer after completing a puzzle in Version 4 -->
+<div id="registration-popup" class="modal">
+  <div class="modal-content">
+
+    <!-- Popup header -->
+    <div class="update-header">
+      PUZZLEBOX / EXCLUSIVE OFFER
+    </div>
+
+    <!-- Registration offer -->
+    <div id="registration-offer">
+
+      <h2>Congratulations!</h2>
+      <p>You completed the puzzle!</p>
+
+      <h3>Want an even better experience?</h3>
+
+      <p>Create a free account to unlock:</p>
+
+      <ul>
+        <li>Ad-free gameplay</li>
+        <li>Exclusive puzzle collections</li>
+        <li>More customization options</li>
+        <li>Early access to new features</li>
+        <li>Unlimited fun!</li>
+      </ul>
+
+      <p>Would you like to create an account?</p>
+
+      <button id="registration-no" type="button">
+        NO, THANKS
+      </button>
+
+      <button id="registration-yes" type="button">
+        YES, SIGN ME UP!
+      </button>
+
+    </div>
+
+    <!-- Registration error message -->
+    <div id="registration-error">
+
+      <h2 id="registration-error-title">Oops!</h2>
+
+      <p id="registration-error-message">
+        Something went wrong. Please try again later.
+      </p>
+
+      <button id="registration-error-close" type="button">
+        GOT IT
+      </button>
+
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>

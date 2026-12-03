@@ -1,0 +1,1539 @@
+/* PuzzleBox: original Version 1–3 styles */
+/*general website appearance */
+body {
+    background-color: #fff9df;
+    color:#222222;
+    font-family: Arial, sans-serif;
+}
+/*spacing around the websiite header */
+header {
+    padding: 20px 40px;
+}
+
+/*Website title appearance*/
+h1 {
+    font-size: 36px;
+    font-weight: bold;
+    margin: 0;
+}
+
+/*horizontal line below the website title*/
+hr { 
+border: none;
+border-top:1PX  solid #222222;
+margin: 10px 0;
+}
+
+/* button appearance for ver 1.0 */
+button {
+  background-color: #f5c54c;
+  color: #222222;
+  border: 1px solid #222222;
+  border-radius: 0;
+  padding: 8px 14px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* Arranges navigation buttons in a row */
+nav {
+  display: flex;
+  gap: 12px;
+}
+
+/*CREATING and centering the main game window*/
+
+#game-box {
+    width: 80%;
+    max-width: 600px;
+    margin: 30px auto;
+    /* Браузер автоматически распределяет свободное пространство поровну слева и справа*/
+    padding: 25px;
+    border:1px solid #222222;
+}
+
+/* Game title*/
+#game-box h2 {
+    text-align: center;
+    font-size: 24px;
+    margin: 0 0 20px 0;
+}
+
+/*creatung a container for puzzle*/
+#puzzle-container {
+    width: 400px;
+    height: 400px;
+    margin: 0 auto;
+    background-color: #e9e2c8;
+    border-radius: 5px;
+}
+/* Arranges the move counter and restart button */
+/* Adds space above the game information */
+#game-bottom {
+  margin-top: 20px;
+}
+/*places the icon next to the website title */
+#logo {
+    display:flex;
+    align-items: center;
+    gap: 12px;
+}
+/* Changes the size and color of the logo icon */
+#logo i {
+    font-size: 40px;
+    color: #f5c54c;
+}
+/*fits the canvas inside the puzzle container*/
+#puzzle-container canvas {
+    display: block;
+    border-radius: 5px;
+
+}
+
+/* Background behind popup windows */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  align-items: center;
+  justify-content: center;
+}
+
+/* Both update windows have the same size */
+#update-popup .modal-content,
+#updating-screen .modal-content {
+  width: 450px;
+  max-width: 90%;
+  height: auto;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  background-color: #fff9df;
+  border: 2px solid #f5c54c;
+}
+
+/* Yellow header */
+.update-header {
+  background-color: #f5c54c;
+  height: 40px;
+  padding: 12px 15px;
+  box-sizing: border-box;
+  position: relative;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+/* Content inside the popup */
+.update-body {
+  min-height: 201px;
+  box-sizing: border-box;
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 22px;
+}
+
+.update-body h2 {
+  margin: 0;
+  font-size: 24px;
+}
+
+/* Yellow install button */
+#confirm-update-button {
+  background-color: #f5c54c;
+  color: #222222;
+  border: none;
+  padding: 12px 20px;
+  margin: 0;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* Center the installing message */
+.installing-body {
+  align-items: center;
+  text-align: center;
+  gap: 18px;
+}
+
+.installing-body h2 {
+  font-size: 21px;
+}
+
+.installing-body p {
+  margin: 0;
+  font-size: 14px;
+}
+
+/* Loading bar fills in 10 seconds */
+.loader {
+  width: 130px;
+  height: 4px;
+  background-color: #f5d6d9;
+  overflow: hidden;
+  margin: 20px auto;
+}
+
+/* Red part of the loading bar */
+.loader::before {
+  content: "";
+  display: block;
+  width: 0%;
+  height: 100%;
+  background-color: #e63946;
+  animation: loadingProgress 10s linear forwards;
+}
+
+/* Gradually fill the bar */
+@keyframes loadingProgress {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+/*Version 2.0 update screen*/
+body.version-2 {background-color: #fff500;
+}
+/*version 2 gamewindow*/
+body.version-2 #game-box {
+    background-color: #fff9df;
+  border: 3px solid #ff426f;
+  box-shadow: 8px 8px 0 #54e6a5;
+}
+/* Version 2 navigation buttons */
+body.version-2 #how-to-play-button {
+  background-color: #ff426f;
+  color: white;
+  }
+
+body.version-2 #restart-button {
+  background-color: #fff9df;
+  color: #222222;
+}
+/* Hide Version 2 elements in Version 1 */
+#version-2-logo,
+#version-label,
+.version-2-only {
+  display: none;
+}
+
+/* Version 2 header */
+body.version-2 #version-1-logo {
+  display: none;
+}
+
+body.version-2 #version-2-logo {
+  display: inline-flex;
+  background-color: #baff45;
+  padding: 8px;
+  border: 1px solid #222222;
+}
+
+body.version-2 #version-2-logo i {
+  color: #e63946;
+  font-size: 25px;
+}
+
+body.version-2 #version-label {
+  display: block;
+  margin-left: auto;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+body.version-2 header {
+  position: relative;
+}
+
+body.version-2 #version-label {
+  position: absolute;
+  top: 25px;
+  right: 40px;
+}
+
+body.version-2 .version-2-only {
+  display: inline-block;
+}
+
+body.version-2 #whats-new-button {
+  background-color: #baff45;
+  color: #222222;
+}
+
+/* Blue Settings button in Version 2 */
+body.version-2 #settings-button {
+  background-color: #8ec5ff;
+  color: #222222;
+}
+/*hide the reference picture in Version 1 */
+#reference-box {
+  display:none
+}
+/* show the reference picture in Version 2*/
+body.version-2 #reference-box {
+  display: block;
+}
+/* placing reference picture on the side*/
+body.version-2 #game-layout {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 90px;
+}
+/* Make the reference picture fit inside its panel */
+body.version-2 #reference-box img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+/* set the widht of the reference picture panel*/
+body.version-2 #reference-box {
+  display: block;
+  width: 260px;
+  flex-shrink: 0;
+}
+/* Set the puzzle window width in Version 2 */
+body.version-2 #game-box {
+  width: 460px;
+  max-width: none;
+  margin: 0;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+/*style the reference picture panel in version 2*/
+body.version-2 #reference-box {
+  background-color: #fff9df;
+  border: 3px solid #ff426f;
+  box-shadow: 8px 8px 0 #54e6a5;
+  padding: 20px;
+  box-sizing: border-box;
+  text-align: center;
+}
+/*STYLE THE TITLE ABOVE THE REFERENCE PICTURE IN VER 2*/
+body.version-2  #reference-box h2 {
+  font-size: 20px;
+  font-weight: bold;
+  margin: 0 0 15px 0;
+}
+/* Hide the reference picture in Version 1 */
+#reference-box {
+  display: none;
+}
+body.version-2 #settings-popup .modal-content {
+  /*применяем оформление только во второй версии, выбираем именно окно Settings, выбираем внутреннюю панель окна. */
+  width: 450px;
+  max-width: 90%;
+  background-color: #fff9df;
+  border: 3px solid #ff426f;
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+/* Settings header layout */
+body.version-2 .settings-header {
+  background-color: #baff45;
+  height: 40px;
+  padding: 0 15px;
+  box-sizing: border-box;
+  font-size: 12px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+/* Close button in the Settings header */
+body.version-2 #settings-close-button {
+  background: none;
+  border: none;
+  padding: 5px;
+  font-size: 18px;
+  color: #222222;
+  cursor: pointer;
+}
+/* ARRANGE THE CONTENT INSIDE THE VERSION 2 SETTINGS WINDOW*/
+ body.version-2 .settings-body {
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  text-align: center;
+ }
+ /* Style the Settings title in Version 2 */
+body.version-2 .settings-body h2 {
+  font-size: 24px;
+  margin: 0;
+}
+/*style the reference picture toggle button in version 2*/
+body.version-2 #reference-toggle-button {
+  background-color: #8ec5ff;
+  color: #222222;
+  border: 1px solid #222222;
+  padding: 12px 20px;
+  font-weight: bold;
+}
+/* Style the GOT IT button in Version 2 Settings */
+body.version-2 #settings-got-it-button {
+  background-color: #ff426f;
+  color: white;
+  border: 1px solid #222222;
+  padding: 12px 30px;
+  font-weight: bold;
+}
+/* Description below the reference picture */
+body.version-2 .reference-description {
+  font-size: 14px;
+  color: #222222;
+  margin: 15px 0 5px 0;
+}
+
+/* Small hint about the Settings option */
+body.version-2 .reference-hint {
+  font-size: 12px;
+  color: #777777;
+  margin: 0;
+}
+/* How to Play window in Version 1 */
+#how-to-play-popup .modal-content {
+  width: 450px;
+  max-width: 90%;
+  background-color: #fff9df;
+  border: 2px solid #f5c54c;
+  box-sizing: border-box;
+  padding: 0;
+}
+
+/* How to Play content */
+.how-to-play-body {
+  padding: 25px;
+  text-align: center;
+}
+
+.how-to-play-body h2 {
+  margin: 0 0 20px 0;
+  font-size: 24px;
+}
+
+.how-to-play-body p {
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0 0 15px 0;
+}
+
+#got-it-button {
+  margin-top: 10px;
+}
+
+/* How to Play colors in Version 2 */
+body.version-2 #how-to-play-popup .modal-content {
+  border-color: #ff426f;
+}
+
+body.version-2 #how-to-play-popup .update-header {
+  background-color: #baff45;
+}
+
+body.version-2 #got-it-button {
+  background-color: #ff426f;
+  color: white;
+}
+/* Settings window layout */
+body.version-2 .settings-body {
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 25px;
+  text-align: left;
+}
+
+/* Preferences title */
+body.version-2 .settings-body h2 {
+  margin: 0;
+  font-size: 24px;
+}
+
+/* Reference setting row */
+body.version-2 .reference-setting {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+body.version-2 .reference-setting h3 {
+  margin: 0 0 6px 0;
+  font-size: 16px;
+}
+
+body.version-2 .reference-setting p {
+  margin: 0;
+  font-size: 12px;
+  color: #777777;
+}
+
+/* ON/OFF button */
+body.version-2 #reference-toggle-button {
+  min-width: 75px;
+  padding: 12px 18px;
+  background-color: #8ec5ff;
+  border: 1px solid #222222;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+/* whats new window in version 2*/
+body.version-2 #whats-new-popup .modal-content {
+  width: 450px;
+  max-width: 90%;
+  background-color: #fff9df;
+  border: 3px solid #ff426f;
+  box-sizing: border-box;
+  padding: 0;
+}
+/* greeen header*/
+body.version-2 .whats-new-header {
+  background-color:  #baff45;
+  padding: 12px 15px;
+font-size: 12px;
+font-weight: bold;
+}
+/* Version description */
+body.version-2 #whats-new-popup .version-info p {
+margin: 0;
+font-size: 14px;
+line-height: 1.5;
+}
+/* Pink GOT IT button */
+body.version-2 #whats-new-got-it-button {
+  background-color: #ff426f;
+  color: white;
+   border: 1px solid #222;
+    padding: 12px 30px;
+    font-weight: bold;
+    cursor: pointer;
+    }
+    /* Fix What's New window spacing and alignment */
+#whats-new-popup .whats-new-body {
+  padding: 25px ;
+  display: flex ;
+  flex-direction: column ;
+  align-items: center ;
+  gap: 18px ;
+  text-align: center ;
+  box-sizing: border-box;
+}
+
+/* Main title */
+#whats-new-popup .whats-new-body h2 {
+  margin: 0 ;
+  font-size: 24px;
+}
+
+/* Version information without a colored box */
+#whats-new-popup .version-info {
+  width: 100%;
+  padding: 0;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+/* Version heading */
+#whats-new-popup .version-info h3 {
+  margin: 0 0 12px 0;
+  font-size: 16px;
+}
+
+/* Description */
+#whats-new-popup .version-info p {
+  margin: 0 ;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+/* Center the GOT IT button */
+#whats-new-popup #whats-new-got-it-button {
+  display: block;
+  margin: 0 auto;
+  background-color: #ff426f;
+  color: white;
+  padding: 12px 30px;
+  border: 1px solid #222;
+  font-weight: bold;
+  cursor: pointer;
+}
+/* Hide footer in Version 1 */
+#version-2-footer {
+  display: none;
+}
+
+/* Show footer in Version 2 */
+body.version-2 #version-2-footer {
+  display: block;
+  text-align: center;
+  border-top: 1px solid #222;
+  padding: 20px;
+  margin-top: 40px;
+}
+/* Footer text */
+#version-2-footer p {
+  font-size: 12px;
+  color: #555;
+}
+/* Sound Effects are available only in Version 3 */
+#sound-setting {
+  display: none;
+}
+
+body.version-3 #sound-setting {
+  display: flex;
+}
+
+
+/* =========================================
+   VERSION 3 - MINIMALIST DESIGN
+   ========================================= */
+
+/* Main background */
+body.version-3 {
+  background-color: #C2E2E5;
+  color: #222222;
+}
+
+/* Header and logo */
+body.version-3 header {
+  position: relative;
+  padding: 20px 40px;
+}
+
+body.version-3 #version-1-logo {
+  display: none;
+}
+
+body.version-3 #version-2-logo {
+  display: inline-flex;
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+body.version-3 #version-2-logo i {
+  color: #222222;
+  font-size: 30px;
+}
+
+body.version-3 #logo h1 {
+  font-size: 30px;
+}
+
+/* Version number */
+body.version-3 #version-label {
+  display: block;
+  position: absolute;
+  top: 25px;
+  right: 40px;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+/* Navigation */
+body.version-3 nav {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+body.version-3 .version-2-only {
+  display: inline-block;
+}
+
+body.version-3 nav button {
+  background: transparent;
+  color: #222222;
+  border: 1px solid #222222;
+  padding: 10px 18px;
+  font-size: 14px;
+  box-shadow: none;
+}
+
+
+/* Game title */
+body.version-3 #game-box h2 {
+  font-size: 24px;
+  margin-bottom: 20px;
+}
+
+/* Puzzle canvas */
+body.version-3 #puzzle-container,
+body.version-3 #puzzle-container canvas {
+  border-radius: 5px;
+}
+
+/* Restart button */
+body.version-3 #restart-button {
+  background: transparent;
+  border: 1px solid #222222;
+  color: #222222;
+  padding: 10px 18px;
+}
+
+/* Reference picture card */
+body.version-3 #reference-box {
+  display: block;
+  width: 260px;
+  flex-shrink: 0;
+  padding: 20px;
+  box-sizing: border-box;
+  background: #ffffff;
+  border: 1px solid #222222;
+  text-align: center;
+}
+
+/* Keep the reference image inside its card */
+body.version-3 #reference-box img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+body.version-3 #reference-box h2 {
+  font-size: 20px;
+  margin: 0 0 15px;
+}
+
+body.version-3 .reference-description {
+  font-size: 14px;
+}
+
+body.version-3 .reference-hint {
+  font-size: 12px;
+  color: #777777;
+}
+
+
+/* All Version 3 popup windows */
+body.version-3 .modal-content {
+  background: #ffffff;
+  border: 1px solid #222222;
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+  height: auto;
+}
+
+/* Popup header bars */
+body.version-3 .update-header,
+body.version-3 .whats-new-header,
+body.version-3 .settings-header {
+  background: #C2E2E5;
+  color: #222222;
+  min-height: 40px;
+  padding: 12px 15px;
+  box-sizing: border-box;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+/* What's New window */
+body.version-3 #whats-new-popup .modal-content {
+  width: 550px;
+  max-width: 90%;
+  background: #ffffff;
+  border: 1px solid #222222;
+}
+
+/* Space between Version 3 descriptions */
+body.version-3 #whats-new-description p {
+  margin-bottom: 14px;
+  line-height: 1.6;
+}
+
+/* What's New confirmation button */
+body.version-3 #whats-new-got-it-button {
+  background: #C2E2E5;
+  color: #222222;
+  border: 1px solid #222222;
+}
+
+/* Settings window */
+body.version-3 #settings-popup .modal-content {
+  width: 450px;
+  max-width: 90%;
+}
+
+body.version-3 .settings-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+body.version-3 #settings-close-button {
+  background: transparent;
+  border: none;
+  padding: 5px;
+}
+
+body.version-3 .settings-body {
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+/* Reference and Sound Effects settings */
+body.version-3 .reference-setting {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+body.version-3 .reference-setting h3 {
+  margin: 0 0 6px;
+  font-size: 16px;
+}
+
+body.version-3 .reference-setting p {
+  margin: 0;
+  font-size: 12px;
+  color: #777777;
+}
+
+body.version-3 .reference-setting button {
+  background: #C2E2E5;
+  border: 1px solid #222222;
+  min-width: 70px;
+}
+
+/* Sound Effects appear only in Version 3 */
+body.version-3 #sound-setting {
+  display: flex;
+}
+
+/* How to Play window */
+body.version-3 #how-to-play-popup .modal-content {
+  width: 450px;
+  max-width: 90%;
+  background: #ffffff;
+  border: 1px solid #222222;
+}
+
+body.version-3 #got-it-button {
+  background: #C2E2E5;
+  border: 1px solid #222222;
+}
+
+/* Keep the page usable on smaller screens */
+@media (max-width: 850px) {
+  body.version-3 #game-layout {
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+  }
+}
+
+
+/* Show PB instead of PuzzleBox only in Version 3 */
+#short-logo-name {
+  display: none;
+}
+
+body.version-3 #full-logo-name {
+  display: none;
+}
+
+body.version-3 #short-logo-name {
+  display: inline;
+}
+
+/* VERSION 3 - Move counter and Restart button on one line */
+body.version-3 #game-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+/* Remove extra spacing around the move counter */
+body.version-3 #game-bottom p {
+  margin: 0;
+}
+
+/* Keep the Restart button on one line */
+body.version-3 #restart-button {
+  white-space: nowrap;
+}
+
+/* =========================================
+   VERSION 3 - LARGE CENTERED PUZZLE
+   ========================================= */
+
+/* Use the full screen height */
+body.version-3 {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+/* Main area fills the available space */
+body.version-3 main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Center both game panels */
+body.version-3 #game-layout {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 35px;
+  padding: 30px;
+  box-sizing: border-box;
+}
+
+/* Larger game card */
+body.version-3 #game-box {
+  width: 580px;
+  max-width: none;
+  margin: 0;
+  padding: 30px;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  background: white;
+  border: 1px solid #222222;
+  box-shadow: none;
+}
+
+/* Keep the puzzle centered */
+body.version-3 #puzzle-container {
+  margin: 0 auto;
+}
+
+/* Footer stays at the bottom */
+body.version-3 #version-2-footer {
+  display: block;
+  text-align: center;
+  border-top: 1px solid #222222;
+  padding: 20px;
+  margin-top: 0;
+}
+
+/* Smaller screens */
+@media (max-width: 850px) {
+  body.version-3 #game-layout {
+    flex-direction: column;
+    gap: 25px;
+  }
+
+  body.version-3 #game-box {
+    width: min(580px, 95vw);
+  }
+}
+/* Match the Version 3 container to the larger canvas */
+body.version-3 #puzzle-container {
+  width: 500px;
+  height: 500px;
+}
+/* Version 2: Blue bubbles background*/
+body.version-2 {
+  background-image:
+    url("bubbles.png"),
+    url("bubbles.png"),
+    url("bubbles.png");
+
+  background-size:
+    350px,
+    600px,
+    850px;
+
+  background-repeat: no-repeat, no-repeat, no-repeat;
+
+  background-position:
+    bottom right,
+    left,
+    right;
+
+  background-attachment: fixed;
+}
+/* black installation progress bar for Version 4*/
+body.version-3 .loader {
+background-color: #dddddd;
+}
+body.version-3 .loader::before {
+background-color: #111111;
+}
+
+/* =========================================
+   VERSION 4 - COMMERCIAL UPDATE
+   ========================================= */
+
+/* Hide new elements in earlier versions. */
+#version-4-logo,
+#v4-version-label,
+#v4-left-ad,
+#v4-right-ads,
+#v4-second-ad,
+#v4-bottom-ad,
+#v4-control-setting,
+#v4-music-setting {
+  display: none;
+}
+
+body:not(.version-2):not(.version-3):not(.version-4) #v4-right-column,
+body.version-2 #v4-control-setting,
+body.version-2 #v4-music-setting,
+body.version-3 #v4-control-setting,
+body.version-3 #v4-music-setting {
+  display: none;
+}
+
+/* White background and green logo. */
+body.version-4 {
+  background: #ffffff;
+  color: #222222;
+  margin: 0;
+}
+
+body.version-4 header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 18px 40px;
+}
+
+body.version-4 #logo h1,
+body.version-4 #version-1-logo,
+body.version-4 #version-2-logo,
+body.version-4 #version-label,
+body.version-4 header hr {
+  display: none;
+}
+
+body.version-4 #version-4-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+body.version-4 .box-green {
+  background: #b9dfb9;
+  padding: 5px 9px;
+  border-radius: 4px;
+}
+
+/* Show all three navigation buttons. */
+body.version-4 nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+body.version-4 nav button,
+body.version-4 .version-2-only {
+  display: inline-block;
+  background: #d5e8d5;
+  color: #222222;
+  border: 1px solid #a8c5a8;
+  border-radius: 6px;
+  padding: 10px 16px;
+}
+
+/* Use the main area as a grid. The game-layout wrapper
+   does not create a separate box in Version 4. This also
+   works if the bottom ad is just outside game-layout. */
+body.version-4 main {
+  display: grid;
+  grid-template-columns: minmax(150px, 1fr) 390px minmax(250px, 1fr);
+  grid-template-rows: max-content 1fr;
+  align-items: start;
+  column-gap: 28px;
+  row-gap: 14px;
+  width: 100%;
+  max-width: 1120px;
+  margin: 10px auto 0;
+  padding: 0 30px;
+  box-sizing: border-box;
+}
+
+body.version-4 #game-layout {
+  display: contents;
+}
+
+/* Left advertisement stays in its own column. */
+body.version-4 #v4-left-ad {
+  display: block;
+  grid-column: 1;
+  grid-row: 1 / 3;
+  width: 160px;
+  max-width: 100%;
+  justify-self: start;
+}
+
+body.version-4 #v4-left-ad img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Green game card and the 350px p5.js canvas. */
+body.version-4 #game-box {
+  grid-column: 2;
+  grid-row: 1;
+  width: 390px;
+  max-width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 20px;
+  background: #e8f3e8;
+  border: none;
+  border-radius: 12px;
+}
+
+body.version-4 #game-box h2 {
+  font-size: 21px;
+  margin: 0 0 15px;
+}
+
+body.version-4 #puzzle-container {
+  width: 350px;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  margin: 0 auto;
+  background: transparent;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+body.version-4 #puzzle-container canvas {
+  display: block;
+  max-width: 100%;
+  height: auto !important;
+}
+
+body.version-4 #game-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+body.version-4 #game-bottom p {
+  margin: 0;
+}
+
+/* The right column spans both rows so it does not push
+   the bottom advertisement away from the puzzle. */
+body.version-4 #v4-right-column {
+  grid-column: 3;
+  grid-row: 1 / 3;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+}
+
+/* Place the reference picture close to the puzzle. */
+body.version-4 #reference-box {
+  display: block;
+  width: 180px;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 10px;
+  background: #f4f8f4;
+  border-radius: 8px;
+  text-align: center;
+}
+
+body.version-4 #reference-box h2 {
+  font-size: 16px;
+  margin: 0 0 8px;
+}
+
+body.version-4 #reference-box img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+body.version-4 .reference-description,
+body.version-4 .reference-hint {
+  font-size: 12px;
+  margin: 6px 0 0;
+}
+
+/* Two independent ad slots, with one image per slot. */
+body.version-4 #v4-right-ads,
+body.version-4 #v4-second-ad {
+  display: block;
+  position: relative;
+  align-self: flex-end;
+  width: 250px;
+  max-width: 100%;
+}
+
+body.version-4 #v4-right-ads img,
+body.version-4 #v4-second-ad img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+}
+
+/* Sheep / Food banner sits directly below the game card. */
+body.version-4 #v4-bottom-ad {
+  display: block;
+  position: relative;
+  grid-column: 2;
+  grid-row: 2;
+  align-self: start;
+  justify-self: center;
+  width: 100%;
+  margin: 0;
+}
+
+body.version-4 #v4-bottom-ad img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* X buttons are placed over the advertisement images. */
+body.version-4 #right-ad-close,
+body.version-4 #second-ad-close,
+body.version-4 #bottom-ad-close {
+  position: absolute;
+  z-index: 10;
+  top: 5px;
+  right: 5px;
+  width: 25px;
+  height: 25px;
+  padding: 0;
+  background: white;
+  color: #222222;
+  border: 1px solid #222222;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+/* Give every Version 4 popup a solid background. */
+body.version-4 .modal .modal-content {
+  width: 480px;
+  max-width: 90%;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: white;
+  color: #222222;
+  border: 1px solid #a8c5a8;
+  border-radius: 10px;
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+body.version-4 .update-header,
+body.version-4 .settings-header,
+body.version-4 .whats-new-header {
+  background: #d5e8d5;
+  color: #222222;
+  padding: 12px 15px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+body.version-4 .settings-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+body.version-4 .settings-body {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: 25px;
+}
+
+/* Show Reference, Sound, Music and Mouse / WASD settings. */
+body.version-4 .reference-setting,
+body.version-4 #sound-setting,
+body.version-4 #v4-control-setting,
+body.version-4 #v4-music-setting {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+body.version-4 .reference-setting h3 {
+  font-size: 16px;
+  margin: 0 0 6px;
+}
+
+body.version-4 .reference-setting p {
+  font-size: 12px;
+  color: #666666;
+  margin: 0;
+}
+
+body.version-4 #restart-button,
+body.version-4 #got-it-button,
+body.version-4 #whats-new-popup #whats-new-got-it-button,
+body.version-4 #reference-toggle-button,
+body.version-4 #sound-toggle-button,
+body.version-4 #v4-control-toggle,
+body.version-4 #v4-music-toggle {
+  background: #d5e8d5;
+  color: #222222;
+  border: 1px solid #a8c5a8;
+  border-radius: 6px;
+  padding: 10px 15px;
+  cursor: pointer;
+}
+
+body.version-4 .reference-setting button {
+  min-width: 80px;
+  flex-shrink: 0;
+}
+
+body.version-4 #settings-close-button {
+  background: transparent;
+  border: none;
+  padding: 4px;
+}
+
+body.version-4 #whats-new-description p {
+  margin-bottom: 12px;
+  line-height: 1.5;
+}
+
+/* Footer and version number. */
+body.version-4 #version-2-footer {
+  display: block;
+  text-align: center;
+  border: none;
+  padding: 10px;
+  margin: 0;
+}
+
+body.version-4 #v4-version-label {
+  display: block;
+  position: fixed;
+  bottom: 15px;
+  right: 25px;
+  font-size: 14px;
+  color: #555555;
+}
+
+/* Stack the sections on a narrow screen. */
+@media (max-width: 900px) {
+  body.version-4 main {
+    grid-template-columns: minmax(0, 390px) minmax(0, 250px);
+    grid-template-rows: auto auto auto;
+    justify-content: center;
+    gap: 16px;
+    padding: 0 16px;
+  }
+  body.version-4 #game-box { grid-column: 1; grid-row: 1; }
+  body.version-4 #v4-bottom-ad { grid-column: 1; grid-row: 2; }
+  body.version-4 #v4-right-column { grid-column: 2; grid-row: 1 / 4; }
+  body.version-4 #v4-left-ad { grid-column: 1; grid-row: 3; justify-self: center; }
+}
+
+@media (max-width: 650px) {
+  body.version-4 main {
+    grid-template-columns: minmax(0, 390px);
+    grid-template-rows: auto;
+  }
+  body.version-4 #game-box { grid-column: 1; grid-row: 1; }
+  body.version-4 #v4-bottom-ad { grid-column: 1; grid-row: 2; }
+  body.version-4 #v4-right-column { grid-column: 1; grid-row: 3; align-items: center; }
+  body.version-4 #v4-right-ads,
+  body.version-4 #v4-second-ad { align-self: center; }
+  body.version-4 #v4-left-ad { grid-column: 1; grid-row: 4; }
+  body.version-4 header { padding: 15px 16px; }
+}
+/* Make the entire advertisement image clickable */
+body.version-4 #v4-left-ad a {
+  display: block;
+  width: 100%;
+  cursor: pointer;
+}
+
+
+
+
+
+
+
+
+/* 
+   VERSION 4 - REGISTRATION OFFER
+*/
+
+/* Registration popup window */
+body.version-4 #registration-popup .modal-content {
+  width: 480px;
+  max-width: 90%;
+  max-height: 90vh;
+  overflow-y: auto;
+  background-color: white;
+  border: 1px solid #a8c5a8;
+  border-radius: 10px;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Green popup header */
+body.version-4 #registration-popup .update-header {
+  background-color: #d5e8d5;
+  color: #222222;
+  padding: 12px 15px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+/* Registration window content */
+#registration-offer,
+#registration-error {
+  padding: 25px;
+  text-align: center;
+}
+
+/* Registration title */
+#registration-offer h2 {
+  font-size: 26px;
+  margin: 0 0 15px;
+}
+
+/* Registration subtitle */
+#registration-offer h3 {
+  font-size: 18px;
+  margin-top: 25px;
+}
+
+/* List of promised benefits */
+#registration-offer ul {
+  text-align: left;
+  line-height: 1.8;
+  margin: 20px 0;
+}
+
+/* Hide the error message by default */
+#registration-error {
+  display: none;
+}
+
+/* Registration buttons */
+body.version-4 #registration-popup button {
+  background-color: #d5e8d5;
+  color: #222222;
+  border: 1px solid #a8c5a8;
+  border-radius: 6px;
+  padding: 10px 15px;
+  margin: 5px;
+  cursor: pointer;
+}
+
+/* Highlight the registration button */
+body.version-4 #registration-yes {
+  background-color: #82b982;
+  font-weight: bold;
+}
+
+/* Error message title */
+#registration-error-title {
+  color: #d62828;
+  font-size: 28px;
+}
+
+/* Error message description */
+#registration-error-message {
+  line-height: 1.6;
+  margin-bottom: 25px;
+}
+
+/* VERSION 4 - Final visual adjustments */
+
+/* White How to Play popup */
+body.version-4 #how-to-play-popup .modal-content {
+  background-color: #ffffff;
+  border: 1px solid #a8c5a8;
+}
+
+/* Position the close button over the Girl advertisement */
+body.version-4 #v4-left-ad {
+  position: relative;
+}
+
+body.version-4 #girl-ad-close {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  z-index: 10;
+  width: 25px;
+  height: 25px;
+  padding: 0;
+  background-color: white;
+  color: black;
+  border: 1px solid black;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+/* Add more space between the puzzle and the bottom ad */
+body.version-4 #v4-bottom-ad {
+  margin-top: 22px;
+}
+
+/* Place copyright at the bottom center of the screen */
+body.version-4 #version-2-footer {
+  position: fixed;
+  bottom: 15px;
+  left: 0;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  border: none;
+  text-align: center;
+}
+
+/* Match the copyright text to the version number */
+body.version-4 #version-2-footer p {
+  margin: 0;
+  font-size: 14px;
+  color: #555555;
+}
+
+/* Keep the version number at the bottom right */
+body.version-4 #v4-version-label {
+  position: fixed;
+  bottom: 15px;
+  right: 25px;
+  font-size: 14px;
+}
+
+/* Leave enough space below the game for the footer */
+body.version-4 main {
+  padding-bottom: 45px;
+}
